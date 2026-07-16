@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Insider AI</title>
+</head>
+<body>
+
+<h1>Employee Activity</h1>
+
+<form action="/predict" method="POST">
+
+<label>Login Hour</label><br>
+<input type="number" name="login" required><br><br>
+
+<label>Download Count</label><br>
+<input type="number" name="download" required><br><br>
+
+<label>Failed Logins</label><br>
+<input type="number" name="failed" required><br><br>
+
+<label>Unknown Device (0 or 1)</label><br>
+<input type="number" name="device" required><br><br>
+
+<label>USB Used (0 or 1)</label><br>
+<input type="number" name="usb" required><br><br>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+</body>
+</html> 

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SecureInsider AI Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+background:#edf2f7;
+font-family:Arial;
+}
+
+.sidebar{
+width:240px;
+height:100vh;
+position:fixed;
+background:#0f172a;
+padding-top:30px;
+}
+
+.sidebar h3{
+color:white;
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:15px;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#2563eb;
+}
+
+.main{
+margin-left:250px;
+padding:25px;
+}
+
+.card{
+border:none;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h2{
+font-weight:bold;
+}
+
+table{
+background:white;
+}
+
+.btn-primary{
+border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h3>🛡 SecureInsider AI</h3>
+
+<a href="#">🏠 Dashboard</a>
+<a href="#">👨 Employees</a>
+<a href="#">🚨 Alerts</a>
+<a href="#">📊 Reports</a>
+<a href="/">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<h2>Cyber Security Dashboard</h2>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card p-3 text-center">
+
+<h5>Total Employees</h5>
+
+<h2>{{ total }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card p-3 text-center">
+
+<h5>Safe</h5>
+
+<h2 class="text-success">{{ safe }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card p-3 text-center">
+
+<h5>Medium Risk</h5>
+
+<h2 class="text-warning">{{ medium }}</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card p-3 text-center">
+
+<h5>High Risk</h5>
+
+<h2 class="text-danger">{{ high }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="card p-3">
+
+<h5>Threat Distribution</h5>
+
+<canvas id="pieChart"></canvas>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card p-3">
+
+<h5>Today's Threat Trend</h5>
+
+<canvas id="barChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card p-3">
+
+<h4>Employees</h4>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for emp in employees %}
+
+<tr>
+
+<td>{{ emp.name }}</td>
+
+<td>{{ emp.dept }}</td>
+
+<td><span class="badge bg-success">Monitoring</span></td>
+
+<td>
+
+<a href="/analyze/{{ emp.name }}" class="btn btn-primary btn-sm">
+
+Analyze
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("pieChart"),{
+
+type:'pie',
+
+data:{
+
+labels:['Safe','Medium','High'],
+
+datasets:[{
+
+data:[142,5,3]
+
+}]
+
+}
+
+});
+
+new Chart(document.getElementById("barChart"),{
+
+type:'bar',
+
+data:{
+
+labels:['9AM','12PM','3PM','6PM','9PM'],
+
+datasets:[{
+
+label:'Threats',
+
+data:[1,2,0,4,3]
+
+}]
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
